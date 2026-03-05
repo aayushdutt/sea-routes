@@ -148,7 +148,7 @@ export function GlobeView({
         />
       )}
       {showHint && (
-        <div className="pointer-events-none absolute bottom-8 left-1/2 -translate-x-1/2 rounded-full border border-white/10 bg-black/40 px-4 py-2 text-xs text-white/40 backdrop-blur-sm">
+        <div className="pointer-events-none absolute bottom-8 left-1/2 -translate-x-1/2 rounded-full border border-white/10 bg-black/40 px-4 py-2 text-xs text-muted backdrop-blur-sm">
           Click the globe or search to place points
         </div>
       )}

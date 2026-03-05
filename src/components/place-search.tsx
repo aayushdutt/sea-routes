@@ -130,7 +130,7 @@ export function PlaceSearch({
         <div className={`h-2 w-2 rounded-full ${styles.dot}`} />
         <label
           htmlFor={id}
-          className="cursor-pointer text-xs font-medium text-white/50"
+          className="cursor-pointer text-xs font-medium text-white/65"
         >
           {label}
         </label>
@@ -154,7 +154,7 @@ export function PlaceSearch({
           onKeyDown={handleKeyDown}
           placeholder={`Search ${label.toLowerCase()}...`}
           autoComplete="off"
-          className={`w-full rounded-lg border px-3 py-2 text-sm text-white placeholder-white/25 outline-none transition-all duration-150 ${
+          className={`w-full rounded-lg border px-3 py-2 text-sm text-white placeholder-white/38 outline-none transition-all duration-150 ${
             isActive ? styles.ring : "border-white/10 focus:border-white/25"
           } bg-white/5 focus:bg-white/8`}
         />
@@ -171,7 +171,7 @@ export function PlaceSearch({
                 className={`w-full px-3 py-2.5 text-left text-sm transition-colors ${
                   i === activeIndex
                     ? styles.highlight
-                    : "text-white/65 hover:bg-white/5"
+                    : "text-white/80 hover:bg-white/5"
                 }`}
               >
                 <span className="block truncate">{result.name}</span>

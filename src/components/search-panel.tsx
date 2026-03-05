@@ -33,7 +33,7 @@ export function SearchPanel({
   const hasAny = origin !== null || destination !== null;
 
   return (
-    <div className="absolute top-4 left-4 z-10 w-[calc(100%-2rem)] rounded-2xl border border-white/10 bg-black/65 p-4 shadow-2xl backdrop-blur-xl md:w-[360px]">
+    <div className="glass-panel absolute top-4 left-4 z-10 w-[calc(100%-2rem)] p-4 shadow-2xl md:w-panel">
       <div className="mb-4 flex items-center justify-between">
         <h1 className="text-base font-semibold tracking-tight text-white/90">
           Sea Routes
@@ -42,7 +42,7 @@ export function SearchPanel({
           <button
             type="button"
             onClick={onClearAll}
-            className="rounded-full border border-white/15 bg-white/5 px-3 py-1 text-[11px] text-white/55 transition-all hover:border-white/30 hover:bg-white/10 hover:text-white/90"
+            className="rounded-full border border-white/15 bg-white/5 px-3 py-1 text-[11px] text-white/70 transition-all hover:border-white/30 hover:bg-white/10 hover:text-white/90"
           >
             Clear all
           </button>
@@ -67,7 +67,7 @@ export function SearchPanel({
             onClick={onSwap}
             disabled={!origin && !destination}
             title="Swap"
-            className="rounded-full border border-white/10 bg-white/5 p-1.5 text-white/40 transition-all hover:bg-white/10 hover:text-white/80 disabled:cursor-not-allowed disabled:opacity-20"
+            className="rounded-full border border-white/10 bg-white/5 p-1.5 text-white/55 transition-all hover:bg-white/10 hover:text-white/80 disabled:cursor-not-allowed disabled:opacity-20"
           >
             <svg
               width="12"
@@ -98,7 +98,7 @@ export function SearchPanel({
       </div>
 
       {activeField && (
-        <p className="mt-3 text-[11px] text-white/25">
+        <p className="mt-3 text-[11px] text-white/40">
           {activeField === "origin"
             ? "Click the globe to set origin"
             : "Click the globe to set destination"}

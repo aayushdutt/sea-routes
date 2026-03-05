@@ -7,6 +7,14 @@
   --font-sans: var(--font-geist-sans);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+
+  /* Text hierarchy — white-based for the dark globe canvas.
+     Only values used 4+ times in a consistent semantic role are tokenised. */
+  --color-muted: oklch(1 0 0 / 0.55);   /* secondary: descriptions, hints   → text-muted  */
+  --color-subtle: oklch(1 0 0 / 0.50);  /* tertiary: stat/field labels       → text-subtle */
+
+  /* Layout */
+  --width-panel: 360px;                 /* right-side panel at md breakpoint → md:w-panel  */
 }
 
 :root {
@@ -22,5 +30,16 @@
 @layer base {
   body {
     @apply bg-background text-foreground;
+  }
+}
+
+@layer components {
+  /**
+   * Shared frosted-glass panel surface used by the search panel, route info
+   * card, and loading state. Positional and spacing utilities are applied
+   * per-usage so this class stays purely visual.
+   */
+  .glass-panel {
+    @apply rounded-2xl border border-white/10 bg-black/65 backdrop-blur-xl;
   }
 }

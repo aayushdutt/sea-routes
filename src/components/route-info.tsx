@@ -28,9 +28,9 @@ export function RouteInfo({
 }: RouteInfoProps) {
   if (error) {
     return (
-      <div className="absolute right-4 bottom-4 left-4 z-10 animate-in fade-in slide-in-from-bottom-2 duration-300 rounded-2xl border border-orange-500/20 bg-black/65 p-4 backdrop-blur-xl md:left-auto md:w-[360px]">
+      <div className="glass-panel absolute right-4 bottom-4 left-4 z-10 animate-in fade-in slide-in-from-bottom-2 duration-300 border-orange-500/20 p-4 md:left-auto md:w-panel">
         <p className="text-sm text-orange-300/90">{error}</p>
-        <p className="mt-1 text-xs text-white/30">
+        <p className="mt-1 text-xs text-white/45">
           Try selecting coastal cities or major ports.
         </p>
       </div>
@@ -43,7 +43,7 @@ export function RouteInfo({
   const showComparison = altRoute !== null;
 
   return (
-    <div className="absolute right-4 bottom-4 left-4 z-10 animate-in fade-in slide-in-from-bottom-2 duration-300 rounded-2xl border border-white/10 bg-black/65 p-4 backdrop-blur-xl md:left-auto md:w-[360px]">
+    <div className="glass-panel absolute right-4 bottom-4 left-4 z-10 animate-in fade-in slide-in-from-bottom-2 duration-300 p-4 md:left-auto md:w-panel">
 
       {/* Distance stats — single or comparison */}
       {showComparison ? (
@@ -52,14 +52,14 @@ export function RouteInfo({
           <div className="rounded-lg border border-cyan-500/20 bg-cyan-500/5 px-3 py-2">
             <div className="mb-1 flex items-center gap-1.5">
               <div className="h-1.5 w-3 rounded-full bg-cyan-400" />
-              <span className="text-[10px] text-white/40">
+              <span className="text-[10px] text-muted">
                 via {detectedZones.map(id => getCanalById(id)?.name).join(" & ") || "primary"}
               </span>
             </div>
             <div className="text-base font-semibold tabular-nums text-white">
               {route.distanceKm.toLocaleString()} km
             </div>
-            <div className="text-xs text-white/40">
+            <div className="text-xs text-muted">
               {route.distanceNm.toLocaleString()} nm ·{" "}
               {formatDuration(route.distanceNm, speedKnots)}
             </div>
@@ -68,7 +68,7 @@ export function RouteInfo({
           <div className="rounded-lg border border-amber-500/20 bg-amber-500/5 px-3 py-2">
             <div className="mb-1 flex items-center gap-1.5">
               <div className="h-1.5 w-3 rounded-full bg-amber-400" />
-              <span className="text-[10px] text-white/40">
+              <span className="text-[10px] text-muted">
                 via{" "}
                 {detectedZones
                   .map((id) => getCanalById(id)?.alternativeName)
@@ -78,7 +78,7 @@ export function RouteInfo({
             <div className="text-base font-semibold tabular-nums text-white">
               {altRoute.distanceKm.toLocaleString()} km
             </div>
-            <div className="text-xs text-white/40">
+            <div className="text-xs text-muted">
               {altRoute.distanceNm.toLocaleString()} nm ·{" "}
               {formatDuration(altRoute.distanceNm, speedKnots)}
             </div>
@@ -90,13 +90,13 @@ export function RouteInfo({
             <div className="text-xl font-semibold tabular-nums text-white">
               {route.distanceKm.toLocaleString()}
             </div>
-            <div className="text-xs text-white/35">kilometers</div>
+            <div className="text-xs text-subtle">kilometers</div>
           </div>
           <div>
             <div className="text-xl font-semibold tabular-nums text-white">
               {route.distanceNm.toLocaleString()}
             </div>
-            <div className="text-xs text-white/35">nautical miles</div>
+            <div className="text-xs text-subtle">nautical miles</div>
           </div>
         </div>
       )}
@@ -132,7 +132,7 @@ export function RouteInfo({
           <button
             type="button"
             onClick={onHideAlternative}
-            className="text-[11px] text-white/30 transition-colors hover:text-white/60"
+            className="text-[11px] text-white/45 transition-colors hover:text-white/70"
           >
             Hide alternative
           </button>
@@ -142,7 +142,7 @@ export function RouteInfo({
       {/* Speed slider */}
       <div className="border-t border-white/8 pt-3">
         <div className="flex items-center gap-3">
-          <span className="w-12 shrink-0 text-xs text-white/35">Speed</span>
+          <span className="w-12 shrink-0 text-xs text-subtle">Speed</span>
           <input
             type="range"
             min={SPEED_MIN_KNOTS}
@@ -158,7 +158,7 @@ export function RouteInfo({
         </div>
         {!showComparison && (
           <div className="mt-2 flex items-baseline justify-between">
-            <span className="text-xs text-white/35">Transit time</span>
+            <span className="text-xs text-subtle">Transit time</span>
             <span className="text-sm font-medium text-white/80">
               {formatDuration(route.distanceNm, speedKnots)}
             </span>

@@ -159,8 +159,8 @@ export function SeaRouteApp() {
       />
 
       {isLoading && (
-        <div className="absolute right-4 bottom-4 left-4 z-10 rounded-2xl border border-white/10 bg-black/65 p-4 text-center backdrop-blur-xl md:left-auto md:w-[360px]">
-          <p className="text-sm text-white/40">Calculating route…</p>
+        <div className="glass-panel absolute right-4 bottom-4 left-4 z-10 p-4 text-center md:left-auto md:w-panel">
+          <p className="text-sm text-muted">Calculating route…</p>
         </div>
       )}
 
