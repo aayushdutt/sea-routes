@@ -1,36 +1,34 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Sea Routes
 
-## Getting Started
+Find the shortest navigable sea route between any two places on Earth, drawn on a 3D globe.
 
-First, run the development server:
+Routes follow real maritime shipping lanes — not straight lines across the ocean. The path from Rotterdam to Singapore bends through the Red Sea and Strait of Malacca because that's where the lanes are, the same way a road trip follows highways rather than fields.
+
+## Usage
+
+**Search** — type any city, port, or place in the origin and destination fields.
+
+**Click the globe** — click anywhere on the ocean or coast to place a point directly. The app reverse-geocodes the coordinate into a place name.
+
+**Swap** — flip origin and destination without retyping.
+
+**Speed slider** — adjust vessel speed (5–40 knots) to see how transit time changes in real time.
+
+## Canal comparison
+
+When a route passes through the Suez Canal, Panama Canal, or Kiel Canal, the app automatically calculates the long-way-around alternative and shows both routes simultaneously:
+
+- **Suez** vs Cape of Good Hope (~6,500 km difference Rotterdam → Singapore)
+- **Panama** vs Cape Horn (~6,000 km difference New York → Los Angeles by sea)
+- **Kiel** vs Around Denmark
+
+This makes it easy to see why canal closures matter to global shipping.
+
+## Running locally
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
+pnpm install
 pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+No API keys required.
