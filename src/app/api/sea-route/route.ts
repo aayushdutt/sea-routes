@@ -1,9 +1,7 @@
 import { NextResponse } from "next/server";
 import { detectCanals } from "@/lib/canals";
-import { getFinderEntry, snapToNetwork } from "@/lib/route-finder-cache";
+import { getFinderEntry, snapToNetwork } from "@/lib/route-finder";
 
-// eslint-disable-next-line @typescript-eslint/no-require-imports
-const searoute = require("searoute-js");
 // eslint-disable-next-line @typescript-eslint/no-require-imports
 const turfHelpers = require("@turf/helpers");
 // eslint-disable-next-line @typescript-eslint/no-require-imports
@@ -30,43 +28,26 @@ export async function POST(request: Request) {
     const originPoint = turfHelpers.point([origin.lng, origin.lat]);
     const destPoint = turfHelpers.point([destination.lng, destination.lat]);
 
-    let pathCoords: [number, number][];
-    let distanceKm: number;
+    const { finder, network } = getFinderEntry(avoidZones);
+    const snappedOrigin = snapToNetwork(originPoint, network);
+    const snappedDest = snapToNetwork(destPoint, network);
+    const route = finder.findPath(snappedOrigin, snappedDest);
 
-    if (avoidZones.length === 0) {
-      // Default path — use searoute-js directly
-      const route = searoute(originPoint, destPoint, "kilometers");
-      if (!route) {
-        return NextResponse.json(
-          { error: "No sea route found between these locations" },
-          { status: 404 },
-        );
-      }
-      distanceKm = route.properties.length;
-      pathCoords = route.geometry.coordinates.map((c: [number, number]) => [
-        c[1],
-        c[0],
-      ]);
-    } else {
-      // Alternative path — filtered network + cached RouteFinder
-      const { finder, network } = getFinderEntry(avoidZones);
-      const snappedOrigin = snapToNetwork(originPoint, network);
-      const snappedDest = snapToNetwork(destPoint, network);
-      const route = finder.findPath(snappedOrigin, snappedDest);
-
-      if (!route) {
-        return NextResponse.json(
-          {
-            error: `No alternative route found avoiding ${avoidZones.join(", ")}`,
-          },
-          { status: 404 },
-        );
-      }
-
-      const lineString = turfHelpers.lineString(route.path);
-      distanceKm = turfLength(lineString, { units: "kilometers" });
-      pathCoords = route.path.map((c: [number, number]) => [c[1], c[0]]);
+    if (!route) {
+      return NextResponse.json(
+        {
+          error:
+            avoidZones.length === 0
+              ? "No sea route found between these locations"
+              : `No alternative route found avoiding ${avoidZones.join(", ")}`,
+        },
+        { status: 404 },
+      );
     }
+
+    const lineString = turfHelpers.lineString(route.path);
+    const distanceKm: number = turfLength(lineString, { units: "kilometers" });
+    const pathCoords: [number, number][] = route.path.map((c: [number, number]) => [c[1], c[0]]);
 
     const distanceNm = distanceKm / 1.852;
     const detectedCanals = detectCanals(pathCoords);

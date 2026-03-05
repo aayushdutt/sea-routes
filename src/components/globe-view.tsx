@@ -38,9 +38,7 @@ export function GlobeView({
   const handleGlobeReady = useCallback(() => {
     const globe = globeRef.current;
     if (!globe) return;
-    const controls = globe.controls();
-    controls.autoRotate = true;
-    controls.autoRotateSpeed = GLOBE.autoRotateSpeed;
+    globe.controls().autoRotate = false;
   }, []);
 
   // Animate camera when points change
@@ -48,18 +46,22 @@ export function GlobeView({
     const globe = globeRef.current;
     if (!globe) return;
 
-    const controls = globe.controls();
     if (origin && destination) {
       const midLat = (origin.lat + destination.lat) / 2;
-      const midLng = (origin.lng + destination.lng) / 2;
+      // Compute midpoint longitude along the shorter arc, handling antimeridian
+      // crossing. Simple average of e.g. 121 and -118 gives 1.5° (Atlantic),
+      // but the actual shorter arc goes eastward across the Pacific.
+      let lngDiff = destination.lng - origin.lng;
+      if (lngDiff > 180) lngDiff -= 360;
+      if (lngDiff < -180) lngDiff += 360;
+      let midLng = origin.lng + lngDiff / 2;
+      if (midLng > 180) midLng -= 360;
+      if (midLng < -180) midLng += 360;
       globe.pointOfView({ lat: midLat, lng: midLng, altitude: 2 }, 1000);
-      controls.autoRotate = false;
     } else if (origin) {
       globe.pointOfView({ lat: origin.lat, lng: origin.lng, altitude: 1.5 }, 1000);
     } else if (destination) {
       globe.pointOfView({ lat: destination.lat, lng: destination.lng, altitude: 1.5 }, 1000);
-    } else {
-      controls.autoRotate = true;
     }
   }, [origin?.lat, origin?.lng, destination?.lat, destination?.lng]);
 
@@ -91,6 +93,15 @@ export function GlobeView({
     ...(altRoute ? [{ coords: altRoute.pathCoords, color: COLORS.altRoute, animateTime: GLOBE.altPathDashAnimateTime }] : []),
   ];
 
+  const rings = [
+    ...(origin
+      ? [{ lat: origin.lat, lng: origin.lng, color: [`${COLORS.origin}00`, `${COLORS.origin}99`, `${COLORS.origin}00`] }]
+      : []),
+    ...(destination
+      ? [{ lat: destination.lat, lng: destination.lng, color: [`${COLORS.destination}00`, `${COLORS.destination}99`, `${COLORS.destination}00`] }]
+      : []),
+  ];
+
   const showHint = !origin && !destination;
 
   return (
@@ -103,6 +114,7 @@ export function GlobeView({
           globeImageUrl="//unpkg.com/three-globe/example/img/earth-blue-marble.jpg"
           bumpImageUrl="//unpkg.com/three-globe/example/img/earth-topology.png"
           backgroundImageUrl="//unpkg.com/three-globe/example/img/night-sky.png"
+          showGraticules
           atmosphereColor={GLOBE.atmosphereColor}
           atmosphereAltitude={GLOBE.atmosphereAltitude}
           pointsData={points}
@@ -121,6 +133,14 @@ export function GlobeView({
           pathDashLength={GLOBE.pathDashLength}
           pathDashGap={GLOBE.pathDashGap}
           pathDashAnimateTime={(p: unknown) => (p as { animateTime: number }).animateTime}
+          ringsData={rings}
+          ringLat="lat"
+          ringLng="lng"
+          ringColor="color"
+          ringMaxRadius={GLOBE.ringMaxRadius}
+          ringPropagationSpeed={GLOBE.ringPropagationSpeed}
+          ringRepeatPeriod={GLOBE.ringRepeatPeriod}
+          ringAltitude={GLOBE.ringAltitude}
           onGlobeReady={handleGlobeReady}
           onGlobeClick={({ lat, lng }: { lat: number; lng: number }) =>
             onGlobeClick(lat, lng)

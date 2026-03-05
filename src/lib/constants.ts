@@ -10,14 +10,17 @@ export const COLORS = {
 } as const;
 
 export const GLOBE = {
-  autoRotateSpeed: 0.3,
   pointRadius: 0.6,
   pointAltitude: 0.01,
-  atmosphereColor: "#1e90ff",
+  atmosphereColor: "#22c5d3",
   atmosphereAltitude: 0.2,
   pathStroke: 1.5,
   pathDashLength: 0.01,
   pathDashGap: 0.008,
   pathDashAnimateTime: 15000,
   altPathDashAnimateTime: 20000,
+  ringMaxRadius: 3,
+  ringPropagationSpeed: 1.5,
+  ringRepeatPeriod: 1200,
+  ringAltitude: 0.002,
 } as const;
